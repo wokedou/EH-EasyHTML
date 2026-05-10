@@ -1,0 +1,21 @@
+{
+  "name": "eh-easyhtml",
+  "version": "1.0.0",
+  "description": "EH-EasyHtml — HTML 网站自动构建系统 · 命令行快捷接口",
+  "main": "cli.js",
+  "scripts": {
+    "init":    "node cli.js init",
+    "page":    "node cli.js page",
+    "comp":    "node cli.js comp",
+    "lint":    "node cli.js lint",
+    "dev":     "node cli.js dev",
+    "build":   "node cli.js build",
+    "check":   "node cli.js check",
+    "flow":    "node cli.js --help"
+  },
+  "keywords": ["html", "website", "builder", "cli"],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

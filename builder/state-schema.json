@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Site Builder State",
+  "description": ".site-state.json 文件格式定义",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "string",
+      "description": "状态文件版本号",
+      "default": "1.0"
+    },
+    "created": {
+      "type": "string",
+      "format": "date",
+      "description": "项目创建日期"
+    },
+    "currentStep": {
+      "type": "string",
+      "enum": ["init", "require", "prompt", "layout", "iterate", "fill", "archive"],
+      "description": "当前所处步骤"
+    },
+    "steps": {
+      "type": "object",
+      "properties": {
+        "init": { "type": "boolean" },
+        "require": { "type": "boolean" },
+        "prompt": { "type": "boolean" },
+        "layout": { "type": "boolean" },
+        "iterate": { "type": "boolean" },
+        "fill": { "type": "boolean" },
+        "archive": { "type": "boolean" }
+      },
+      "required": ["init", "require", "prompt", "layout", "iterate", "fill", "archive"]
+    },
+    "projectName": {
+      "type": "string",
+      "description": "项目名称"
+    },
+    "promptFile": {
+      "type": "string",
+      "description": "当前使用的提示词文件路径"
+    },
+    "layoutVersion": {
+      "type": "integer",
+      "description": "排版迭代版本号",
+      "default": 0
+    },
+    "roundCount": {
+      "type": "integer",
+      "description": "已完成的完整轮次数",
+      "default": 0
+    },
+    "previousRound": {
+      "type": "string",
+      "description": "上一轮归档路径"
+    }
+  },
+  "required": ["version", "currentStep", "steps"]
+}
